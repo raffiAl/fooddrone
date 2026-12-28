@@ -1,12 +1,13 @@
 // =============================================================
-// Akun seed Tahap 2 untuk login mock (Bagian 6 kontrak).
+// Akun mock untuk login Tahap 2, disesuaikan dengan data
+// Supabase tim (bukan seed kontrak).
 // Autentikasi = header x-user-id, layar login = pemilih akun.
 // =============================================================
 
 export type AccountRole = 'CUSTOMER' | 'MERCHANT_OWNER'
 
 export interface SeedAccount {
-  /** UUID user — dipakai sebagai nilai header x-user-id. */
+  /** UUID user, dipakai sebagai nilai header x-user-id. */
   id: string
   name: string
   role: AccountRole
@@ -17,35 +18,16 @@ export interface SeedAccount {
 
 export const SEED_ACCOUNTS: SeedAccount[] = [
   {
-    id: '00000000-0000-4000-8000-000000000101',
-    name: 'Dewi Lestari',
-    role: 'CUSTOMER',
-  },
-  {
-    id: '00000000-0000-4000-8000-000000000102',
+    id: '3fa10d99-9ce5-46c3-aad7-cfb6e3e0c7b8',
     name: 'Budi Santoso',
     role: 'CUSTOMER',
   },
   {
-    id: '00000000-0000-4000-8000-000000000201',
-    name: 'Sari Wulandani',
+    id: '04f52951-1ee7-403c-a4e7-7fc4b54a382b',
+    name: 'Kantin Nusa Putra',
     role: 'MERCHANT_OWNER',
-    merchantName: 'Warung Bu Sari',
-    merchantId: '00000000-0000-4000-8000-000000000301',
-  },
-  {
-    id: '00000000-0000-4000-8000-000000000202',
-    name: 'Andi Pratama',
-    role: 'MERCHANT_OWNER',
-    merchantName: 'Kopi Nusantara',
-    merchantId: '00000000-0000-4000-8000-000000000302',
-  },
-  {
-    id: '00000000-0000-4000-8000-000000000203',
-    name: 'Yunus Hidayat',
-    role: 'MERCHANT_OWNER',
-    merchantName: 'Martabak Bang Yunus',
-    merchantId: '00000000-0000-4000-8000-000000000303',
+    merchantName: 'Kantin Nusa Putra',
+    merchantId: 'b5761d47-c984-44ed-8696-26f6c6b354d9',
   },
 ]
 
