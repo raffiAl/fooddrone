@@ -1,0 +1,153 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   Design tokens SkyBite / FoodDrone — diekstrak dari Figma
+   "FoodDrone (SkyBite)" oleh Rayhan Sandika.
+   Palet: biru langung muda + deep blue #006398 + CTA hitam.
+   ============================================================ */
+
+@theme {
+  /* Latar & permukaan */
+  --color-app: #f8f9ff; /* latar aplikasi */
+  --color-surface: #ffffff; /* kartu */
+  --color-hud: #eff4ff; /* widget HUD / surface biru muda */
+  --color-header: #b6d9f9; /* header fixed biru langit */
+  --color-nav: #b9dbff; /* bottom nav */
+  --color-pill: #e6f3ff; /* pill item nav aktif */
+  --color-bubble: #dce9ff; /* balon ikon biru muda */
+  --color-btn-soft: #e5eeff; /* tombol sekunder */
+  --color-sticky: #cfe5fd; /* bar CTA sticky */
+  --color-glow: #93ccff; /* aura glow biru */
+
+  /* Warna merek */
+  --color-primary: #006398; /* deep blue SkyBite */
+  --color-primary-50: #eff4ff;
+  --color-primary-100: #dce9ff;
+  --color-primary-200: #e5eeff;
+  --color-primary-700: #006398;
+
+  /* Teks */
+  --color-ink: #0b1c30; /* judul */
+  --color-ink-soft: #45464d; /* teks isi */
+
+  /* Status amber (pill "drone mengudara") */
+  --color-amber-pill: #ffddb8;
+  --color-amber-dot: #b87500;
+
+  /* Banner navy gelap */
+  --color-navy: #131b2e;
+
+  /* Font (Figma: Plus Jakarta Sans untuk heading, Inter untuk body) */
+  --font-heading: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Bayangan */
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+  --shadow-card-lg: 0 4px 20px rgb(11 28 48 / 0.06);
+  --shadow-cta:
+    0 2px 4px rgb(0 0 0 / 0.1), 0 4px 6px rgb(0 0 0 / 0.1);
+
+  /* Radius */
+  --radius-card: 12px;
+}
+
+/* ---------- Basis ---------- */
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-app);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+/* ---------- Pola yang dipakai berulang (mengikuti gaya Figma) ---------- */
+
+/* Label kecil UPPERCASE ala HUD: Inter 10 Bold, ls 0.4 */
+.eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--color-ink-soft);
+  line-height: 12px;
+}
+
+/* Tombol CTA hitam khas SkyBite */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14px;
+  box-shadow: var(--shadow-cta);
+  transition:
+    transform 0.15s ease,
+    opacity 0.15s ease;
+  cursor: pointer;
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Tombol sekunder biru muda */
+.btn-soft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: 8px;
+  background: var(--color-btn-soft);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.14px;
+  transition:
+    transform 0.15s ease,
+    filter 0.15s ease;
+  cursor: pointer;
+}
+.btn-soft:active {
+  transform: translateY(1px);
+}
+.btn-soft:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ---------- Marker drone Leaflet: transisi mulus antar poll ---------- */
+
+.drone-marker {
+  transition: transform 2.6s linear;
+  will-change: transform;
+}
+
+.leaflet-container {
+  font-family: var(--font-body);
+  background: var(--color-hud);
+}

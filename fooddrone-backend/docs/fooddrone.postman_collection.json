@@ -1,0 +1,394 @@
+{
+  "info": {
+    "name": "FoodDrone Backend — Tahap 2",
+    "description": "Koleksi seluruh endpoint Kontrak API FoodDrone Tahap 2 v1.0. Importable ke Postman dan Thunder Client (Collections > Import). Set environment base_url = http://localhost:3000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000/api" },
+    { "key": "user_dewi", "value": "00000000-0000-4000-8000-000000000101" },
+    { "key": "user_budi", "value": "00000000-0000-4000-8000-000000000102" },
+    { "key": "owner_sari", "value": "00000000-0000-4000-8000-000000000201" },
+    { "key": "owner_andi", "value": "00000000-0000-4000-8000-000000000202" },
+    { "key": "owner_yunus", "value": "00000000-0000-4000-8000-000000000203" },
+    { "key": "merchant_sari", "value": "00000000-0000-4000-8000-000000000301" },
+    { "key": "merchant_kopi", "value": "00000000-0000-4000-8000-000000000302" },
+    { "key": "merchant_martabak", "value": "00000000-0000-4000-8000-000000000303" },
+    { "key": "menu_nasgor", "value": "00000000-0000-4000-8000-000000000401" },
+    { "key": "menu_esteh", "value": "00000000-0000-4000-8000-000000000402" },
+    { "key": "menu_kopisusu", "value": "00000000-0000-4000-8000-000000000403" },
+    { "key": "menu_martabak_cokelat", "value": "00000000-0000-4000-8000-000000000405" },
+    { "key": "txn_id", "value": "GANTI-DENGAN-ID-TRANSAKSI" }
+  ],
+  "item": [
+    {
+      "name": "Utilitas",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{base_url}}/health", "host": ["{{base_url}}"], "path": ["health"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Katalog (Pelanggan)",
+      "item": [
+        {
+          "name": "Daftar merchant",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/merchants",
+              "host": ["{{base_url}}"],
+              "path": ["merchants"]
+            }
+          }
+        },
+        {
+          "name": "Cari merchant (q=kopi)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/merchants?q=kopi",
+              "host": ["{{base_url}}"],
+              "path": ["merchants"],
+              "query": [{ "key": "q", "value": "kopi" }]
+            }
+          }
+        },
+        {
+          "name": "Detail merchant + menu (Warung Bu Sari)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/merchants/{{merchant_sari}}",
+              "host": ["{{base_url}}"],
+              "path": ["merchants", "{{merchant_sari}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Transaksi (Pelanggan)",
+      "item": [
+        {
+          "name": "Checkout — buat pesanan",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_dewi}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"merchant_id\": \"{{merchant_sari}}\",\n  \"items\": [\n    { \"menu_item_id\": \"{{menu_nasgor}}\", \"qty\": 2 },\n    { \"menu_item_id\": \"{{menu_esteh}}\", \"qty\": 1 }\n  ],\n  \"destination_lat\": -6.9312,\n  \"destination_lng\": 106.9187,\n  \"address\": \"Jl. Cibadak No. 12, Sukabumi\",\n  \"note\": \"Pedas sedang\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"]
+            },
+            "description": "Respons 201 berisi id transaksi — salin ke variabel txn_id."
+          }
+        },
+        {
+          "name": "Riwayat transaksi saya",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{user_dewi}}" }],
+            "url": {
+              "raw": "{{base_url}}/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"]
+            }
+          }
+        },
+        {
+          "name": "Riwayat — filter status DELIVERING",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{user_dewi}}" }],
+            "url": {
+              "raw": "{{base_url}}/transactions?status=DELIVERING",
+              "host": ["{{base_url}}"],
+              "path": ["transactions"],
+              "query": [{ "key": "status", "value": "DELIVERING" }]
+            }
+          }
+        },
+        {
+          "name": "Detail transaksi",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{user_dewi}}" }],
+            "url": {
+              "raw": "{{base_url}}/transactions/{{txn_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{txn_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Tracking (poll tiap 3 detik)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{user_dewi}}" }],
+            "url": {
+              "raw": "{{base_url}}/transactions/{{txn_id}}/tracking",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{txn_id}}", "tracking"]
+            }
+          }
+        },
+        {
+          "name": "Batalkan transaksi",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_dewi}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Salah pilih menu\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/transactions/{{txn_id}}/cancel",
+              "host": ["{{base_url}}"],
+              "path": ["transactions", "{{txn_id}}", "cancel"]
+            },
+            "description": "Hanya sah saat PENDING / PREPARING / READY."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pembayaran (Pelanggan)",
+      "item": [
+        {
+          "name": "Simulasi bayar — sukses",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_dewi}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"result\": \"success\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/payments/{{txn_id}}/simulate",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "{{txn_id}}", "simulate"]
+            }
+          }
+        },
+        {
+          "name": "Simulasi bayar — gagal (bisa diulang)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{user_dewi}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"result\": \"fail\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/payments/{{txn_id}}/simulate",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "{{txn_id}}", "simulate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Panel Merchant",
+      "item": [
+        {
+          "name": "Daftar pesanan masuk",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{owner_sari}}" }],
+            "url": {
+              "raw": "{{base_url}}/merchant/transactions",
+              "host": ["{{base_url}}"],
+              "path": ["merchant", "transactions"]
+            }
+          }
+        },
+        {
+          "name": "Daftar pesanan — filter PENDING",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "x-user-id", "value": "{{owner_sari}}" }],
+            "url": {
+              "raw": "{{base_url}}/merchant/transactions?status=PENDING",
+              "host": ["{{base_url}}"],
+              "path": ["merchant", "transactions"],
+              "query": [{ "key": "status", "value": "PENDING" }]
+            }
+          }
+        },
+        {
+          "name": "Terima pesanan (accept)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{owner_sari}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{base_url}}/merchant/transactions/{{txn_id}}/accept",
+              "host": ["{{base_url}}"],
+              "path": ["merchant", "transactions", "{{txn_id}}", "accept"]
+            },
+            "description": "Syarat: transaksi PENDING dan sudah PAID. Dispatch drone otomatis."
+          }
+        },
+        {
+          "name": "Tolak pesanan (reject)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{owner_sari}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"reason\": \"Bahan habis\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/merchant/transactions/{{txn_id}}/reject",
+              "host": ["{{base_url}}"],
+              "path": ["merchant", "transactions", "{{txn_id}}", "reject"]
+            }
+          }
+        },
+        {
+          "name": "Tandai makanan siap (ready)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "x-user-id", "value": "{{owner_sari}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{}" },
+            "url": {
+              "raw": "{{base_url}}/merchant/transactions/{{txn_id}}/ready",
+              "host": ["{{base_url}}"],
+              "path": ["merchant", "transactions", "{{txn_id}}", "ready"]
+            },
+            "description": "Syarat: transaksi PREPARING. Drone baru boleh PICKED_UP setelah ini."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Simulator Webots",
+      "item": [
+        {
+          "name": "Daftar armada (init dunia)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/simulator/drones",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "drones"]
+            }
+          }
+        },
+        {
+          "name": "Poll-task DRN-001 (tiap 2 detik)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/poll-task",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "poll-task"]
+            },
+            "description": "task null = tidak ada tugas. Phase: TO_MERCHANT / AT_MERCHANT / TO_CUSTOMER."
+          }
+        },
+        {
+          "name": "Telemetri (tiap 1 detik)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"lat\": -6.92561,\n  \"lng\": 106.92214,\n  \"altitude\": 40.0,\n  \"speed\": 8.5,\n  \"battery\": 72,\n  \"status\": \"ON_MISSION\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/telemetry",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "telemetry"]
+            }
+          }
+        },
+        {
+          "name": "Report — ARRIVED_AT_MERCHANT",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"event\": \"ARRIVED_AT_MERCHANT\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/report",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "report"]
+            }
+          }
+        },
+        {
+          "name": "Report — PICKED_UP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"event\": \"PICKED_UP\",\n  \"note\": \"Paket diterima dari merchant\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/report",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "report"]
+            },
+            "description": "Syarat: transaksi READY dan drone sudah ARRIVED_AT_MERCHANT."
+          }
+        },
+        {
+          "name": "Report — DEPARTED_TO_CUSTOMER",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"event\": \"DEPARTED_TO_CUSTOMER\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/report",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "report"]
+            }
+          }
+        },
+        {
+          "name": "Report — DELIVERED",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"event\": \"DELIVERED\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/report",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "report"]
+            }
+          }
+        },
+        {
+          "name": "Report — ABORT (baterai kritis)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"drone_code\": \"DRN-001\",\n  \"event\": \"ABORT\",\n  \"note\": \"Baterai kritis\"\n}" },
+            "url": {
+              "raw": "{{base_url}}/simulator/report",
+              "host": ["{{base_url}}"],
+              "path": ["simulator", "report"]
+            },
+            "description": "Drone pulang; transaksi mengantre ulang dan diambil alih drone lain."
+          }
+        }
+      ]
+    }
+  ]
+}

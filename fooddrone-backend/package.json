@@ -1,0 +1,33 @@
+{
+  "name": "fooddrone-backend",
+  "version": "1.0.0",
+  "description": "Backend API FoodDrone — pemesanan makanan dan pengiriman drone otonom (implementasi Kontrak API Tahap 2 v1.0)",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "db:migrate": "node scripts/run-sql.js db/schema.sql",
+    "db:seed": "node scripts/run-sql.js db/seed.sql",
+    "db:reset": "npm run db:migrate && npm run db:seed",
+    "test:e2e": "node scripts/test-flow.mjs"
+  },
+  "keywords": [
+    "fooddrone",
+    "express",
+    "postgresql",
+    "supabase",
+    "webots",
+    "drone-delivery"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "dotenv": "^16.6.1",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}
